@@ -8,6 +8,7 @@ app.use(cors());
 app.use(express.json());
 
 app.get('/', (req, res) => res.send('UPSC Prep Hub API running'));
+app.use('/api/auth', require('./routes/authRoutes'));
 
 mongoose.connect(process.env.MONGO_URI)
   .then(() => {
