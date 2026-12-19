@@ -1,11 +1,24 @@
-function App() {
+import { Routes, Route } from 'react-router-dom';
+import AppNavbar from './components/AppNavbar';
+import ProtectedRoute from './components/ProtectedRoute';
+import Home from './pages/Home';
+import Login from './pages/Login';
+import Register from './pages/Register';
+import Dashboard from './pages/Dashboard';
+
+export default function App() {
   return (
-    <div className="container py-5 text-center">
-      <h1 style={{ color: 'var(--navy)' }}>UPSC Prep Hub</h1>
-      <p>Your one-stop UPSC preparation platform</p>
-      <button className="btn btn-saffron">Get Started</button>
-    </div>
+    <>
+      <AppNavbar />
+      <Routes>
+        <Route path="/" element={<Home />} />
+        <Route path="/login" element={<Login />} />
+        <Route path="/register" element={<Register />} />
+        <Route
+          path="/dashboard"
+          element={<ProtectedRoute><Dashboard /></ProtectedRoute>}
+        />
+      </Routes>
+    </>
   );
 }
-
-export default App;
