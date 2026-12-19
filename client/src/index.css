@@ -1,0 +1,22 @@
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap');
+
+:root {
+  --navy: #0B1F4B;
+  --saffron: #FF9933;
+  --light: #F5F7FB;
+}
+
+body {
+  font-family: 'Poppins', sans-serif;
+  background: var(--light);
+  color: #222;
+}
+
+.btn-saffron {
+  background: var(--saffron);
+  color: #fff;
+  border: none;
+}
+.btn-saffron:hover { background: #e68a2e; color: #fff; }
+
+.card { border: none; border-radius: 12px; box-shadow: 0 2px 12px rgba(0,0,0,0.08); }
