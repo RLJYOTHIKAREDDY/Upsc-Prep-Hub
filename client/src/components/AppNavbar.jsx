@@ -20,9 +20,13 @@ export default function AppNavbar() {
         <Navbar.Toggle aria-controls="main-nav" />
         <Navbar.Collapse id="main-nav">
           <Nav className="me-auto">
-            <Nav.Link as={Link} to="/">Home</Nav.Link>
-            {user && <Nav.Link as={Link} to="/dashboard">Dashboard</Nav.Link>}
-          </Nav>
+  <Nav.Link as={Link} to="/">Home</Nav.Link>
+  <Nav.Link as={Link} to="/study">Study Materials</Nav.Link>
+  <Nav.Link as={Link} to="/notes">Notes</Nav.Link>
+  {user && <Nav.Link as={Link} to="/bookmarks">Bookmarks</Nav.Link>}
+  {user && <Nav.Link as={Link} to="/dashboard">Dashboard</Nav.Link>}
+  {user?.role === 'admin' && <Nav.Link as={Link} to="/admin">Admin</Nav.Link>}
+</Nav>
           <Nav className="align-items-lg-center">
             {user ? (
               <NavDropdown title={`Hi, ${user.name}`} align="end">
