@@ -12,6 +12,7 @@ app.use('/api/auth', require('./routes/authRoutes'));
 app.use('/api/subjects', require('./routes/subjectRoutes'));
 app.use('/api/notes', require('./routes/noteRoutes'));
 app.use('/api/bookmarks', require('./routes/bookmarkRoutes'));
+app.use('/api/resources', require('./routes/resourceRoutes'));
 
 mongoose.connect(process.env.MONGO_URI)
   .then(() => {
