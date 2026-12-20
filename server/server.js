@@ -13,6 +13,8 @@ app.use('/api/subjects', require('./routes/subjectRoutes'));
 app.use('/api/notes', require('./routes/noteRoutes'));
 app.use('/api/bookmarks', require('./routes/bookmarkRoutes'));
 app.use('/api/resources', require('./routes/resourceRoutes'));
+app.use('/api/quizzes', require('./routes/quizRoutes'));
+app.use('/api/results', require('./routes/resultRoutes'));
 
 mongoose.connect(process.env.MONGO_URI)
   .then(() => {
