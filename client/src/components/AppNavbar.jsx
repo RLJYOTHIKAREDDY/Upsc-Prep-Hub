@@ -28,6 +28,7 @@ export default function AppNavbar() {
             {user && <Nav.Link as={Link} to="/my-results">My Results</Nav.Link>}
             {user && <Nav.Link as={Link} to="/bookmarks">Bookmarks</Nav.Link>}
             {user && <Nav.Link as={Link} to="/dashboard">Dashboard</Nav.Link>}
+            {user && <Nav.Link as={Link} to="/planner">Planner</Nav.Link>}
             {user?.role === 'admin' && (
               <NavDropdown title="Admin">
                 <NavDropdown.Item as={Link} to="/admin">Notes and Subjects</NavDropdown.Item>

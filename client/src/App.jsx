@@ -18,6 +18,8 @@ import TakeQuiz from './pages/TakeQuiz';
 import Result from './pages/Result';
 import MyResults from './pages/MyResults';
 import AdminQuizzes from './pages/AdminQuizzes';
+import StudyTimer from './pages/StudyTimer';
+import Planner from './pages/Planner';
 
 export default function App() {
   return (
@@ -38,10 +40,12 @@ export default function App() {
         <Route path="/tests/:id" element={<ProtectedRoute><TakeQuiz /></ProtectedRoute>} />
         <Route path="/results/:id" element={<ProtectedRoute><Result /></ProtectedRoute>} />
         <Route path="/my-results" element={<ProtectedRoute><MyResults /></ProtectedRoute>} />
+        <Route path="/study-timer" element={<ProtectedRoute><StudyTimer /></ProtectedRoute>} />
 
         <Route path="/admin" element={<AdminRoute><Admin /></AdminRoute>} />
         <Route path="/admin/resources" element={<AdminRoute><AdminResources /></AdminRoute>} />
         <Route path="/admin/quizzes" element={<AdminRoute><AdminQuizzes /></AdminRoute>} />
+        <Route path="/planner" element={<ProtectedRoute><Planner /></ProtectedRoute>} />
       </Routes>
     </>
   );
