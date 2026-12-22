@@ -26,32 +26,37 @@ import Eligibility from './pages/Eligibility';
 import Syllabus from './pages/Syllabus';
 import NotFound from './pages/NotFound';
 
+const P = ({ children }) => <ProtectedRoute>{children}</ProtectedRoute>;
+
 export default function App() {
   return (
     <div className="d-flex flex-column min-vh-100">
       <AppNavbar />
       <main className="flex-grow-1">
         <Routes>
+          {/* Public */}
           <Route path="/" element={<Home />} />
           <Route path="/login" element={<Login />} />
           <Route path="/register" element={<Register />} />
-          <Route path="/study" element={<Subjects />} />
-          <Route path="/notes" element={<Notes />} />
-          <Route path="/notes/:id" element={<NoteDetail />} />
-          <Route path="/resources" element={<Resources />} />
-          <Route path="/tests" element={<Tests />} />
           <Route path="/guidance" element={<Guidance />} />
           <Route path="/eligibility" element={<Eligibility />} />
           <Route path="/syllabus" element={<Syllabus />} />
 
-          <Route path="/dashboard" element={<ProtectedRoute><Dashboard /></ProtectedRoute>} />
-          <Route path="/bookmarks" element={<ProtectedRoute><Bookmarks /></ProtectedRoute>} />
-          <Route path="/tests/:id" element={<ProtectedRoute><TakeQuiz /></ProtectedRoute>} />
-          <Route path="/results/:id" element={<ProtectedRoute><Result /></ProtectedRoute>} />
-          <Route path="/my-results" element={<ProtectedRoute><MyResults /></ProtectedRoute>} />
-          <Route path="/study-timer" element={<ProtectedRoute><StudyTimer /></ProtectedRoute>} />
-          <Route path="/planner" element={<ProtectedRoute><Planner /></ProtectedRoute>} />
+          {/* Inside the app: login required */}
+          <Route path="/dashboard" element={<P><Dashboard /></P>} />
+          <Route path="/study" element={<P><Subjects /></P>} />
+          <Route path="/notes" element={<P><Notes /></P>} />
+          <Route path="/notes/:id" element={<P><NoteDetail /></P>} />
+          <Route path="/resources" element={<P><Resources /></P>} />
+          <Route path="/tests" element={<P><Tests /></P>} />
+          <Route path="/tests/:id" element={<P><TakeQuiz /></P>} />
+          <Route path="/results/:id" element={<P><Result /></P>} />
+          <Route path="/my-results" element={<P><MyResults /></P>} />
+          <Route path="/bookmarks" element={<P><Bookmarks /></P>} />
+          <Route path="/study-timer" element={<P><StudyTimer /></P>} />
+          <Route path="/planner" element={<P><Planner /></P>} />
 
+          {/* Admin */}
           <Route path="/admin" element={<AdminRoute><Admin /></AdminRoute>} />
           <Route path="/admin/resources" element={<AdminRoute><AdminResources /></AdminRoute>} />
           <Route path="/admin/quizzes" element={<AdminRoute><AdminQuizzes /></AdminRoute>} />

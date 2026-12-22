@@ -12,70 +12,79 @@ export default function AppNavbar() {
     navigate('/');
   };
 
-  // true when the current page belongs to this dropdown group
   const inGroup = (paths) =>
     paths.some((p) => pathname === p || pathname.startsWith(`${p}/`));
 
   return (
     <Navbar expand="lg" sticky="top" variant="dark" style={{ background: 'var(--navy)' }}>
       <Container>
-        <Navbar.Brand as={Link} to="/" className="fw-bold">
+        <Navbar.Brand as={Link} to={user ? '/dashboard' : '/'} className="fw-bold">
           UPSC <span style={{ color: 'var(--saffron)' }}>Prep Hub</span>
         </Navbar.Brand>
         <Navbar.Toggle aria-controls="main-nav" />
         <Navbar.Collapse id="main-nav">
-          <Nav className="me-auto">
-            <NavDropdown title="Guidance"
-              active={inGroup(['/guidance', '/eligibility', '/syllabus'])}>
-              <NavDropdown.Item as={NavLink} to="/guidance">How to Start and FAQs</NavDropdown.Item>
-              <NavDropdown.Item as={NavLink} to="/eligibility">Eligibility Calculator</NavDropdown.Item>
-              <NavDropdown.Item as={NavLink} to="/syllabus">Exam Pattern</NavDropdown.Item>
-            </NavDropdown>
-
-            <NavDropdown title="Study" active={inGroup(['/study', '/notes', '/resources'])}>
-              <NavDropdown.Item as={NavLink} to="/study">Study Materials</NavDropdown.Item>
-              <NavDropdown.Item as={NavLink} to="/notes">All Notes</NavDropdown.Item>
-              <NavDropdown.Item as={NavLink} to="/resources">Resources</NavDropdown.Item>
-            </NavDropdown>
-
-            <NavDropdown title="Practice" active={inGroup(['/tests', '/my-results', '/results'])}>
-              <NavDropdown.Item as={NavLink} to="/tests">Test Series</NavDropdown.Item>
-              {user && <NavDropdown.Item as={NavLink} to="/my-results">My Results</NavDropdown.Item>}
-            </NavDropdown>
-
-            {user && (
-              <NavDropdown title="My Prep"
-                active={inGroup(['/dashboard', '/study-timer', '/planner', '/bookmarks'])}>
-                <NavDropdown.Item as={NavLink} to="/dashboard">Dashboard</NavDropdown.Item>
-                <NavDropdown.Item as={NavLink} to="/study-timer">Study Timer</NavDropdown.Item>
-                <NavDropdown.Item as={NavLink} to="/planner">Planner</NavDropdown.Item>
-                <NavDropdown.Item as={NavLink} to="/bookmarks">Bookmarks</NavDropdown.Item>
-              </NavDropdown>
-            )}
-
-            {user?.role === 'admin' && (
-              <NavDropdown title="Admin" active={inGroup(['/admin'])}>
-                <NavDropdown.Item as={NavLink} to="/admin" end>Notes and Subjects</NavDropdown.Item>
-                <NavDropdown.Item as={NavLink} to="/admin/resources">Resources</NavDropdown.Item>
-                <NavDropdown.Item as={NavLink} to="/admin/quizzes">Tests</NavDropdown.Item>
-              </NavDropdown>
-            )}
-          </Nav>
-
-          <Nav className="align-items-lg-center">
-            {user ? (
-              <NavDropdown title={`Hi, ${user.name}`} align="end">
-                <NavDropdown.Item as={NavLink} to="/dashboard">Dashboard</NavDropdown.Item>
-                <NavDropdown.Divider />
-                <NavDropdown.Item onClick={handleLogout}>Logout</NavDropdown.Item>
-              </NavDropdown>
-            ) : (
-              <>
+          {!user ? (
+            <>
+              {/* VISITOR MENU */}
+              <Nav className="me-auto">
+                <Nav.Link as={Link} to="/">Home</Nav.Link>
+                <Nav.Link as={Link} to="/#features">Features</Nav.Link>
+                <Nav.Link as={Link} to="/#how">How it works</Nav.Link>
+                <NavDropdown title="Guidance"
+                  active={inGroup(['/guidance', '/eligibility', '/syllabus'])}>
+                  <NavDropdown.Item as={NavLink} to="/guidance">How to Start and FAQs</NavDropdown.Item>
+                  <NavDropdown.Item as={NavLink} to="/eligibility">Eligibility Calculator</NavDropdown.Item>
+                  <NavDropdown.Item as={NavLink} to="/syllabus">Exam Pattern</NavDropdown.Item>
+                </NavDropdown>
+              </Nav>
+              <Nav className="align-items-lg-center">
                 <Nav.Link as={NavLink} to="/login">Login</Nav.Link>
-                <Link to="/register" className="btn btn-saffron ms-lg-2">Register</Link>
-              </>
-            )}
-          </Nav>
+                <Link to="/register" className="btn btn-saffron ms-lg-2">Get Started</Link>
+              </Nav>
+            </>
+          ) : (
+            <>
+              {/* LOGGED-IN MENU */}
+              <Nav className="me-auto">
+                <NavDropdown title="My Prep"
+                  active={inGroup(['/dashboard', '/study-timer', '/planner', '/bookmarks'])}>
+                  <NavDropdown.Item as={NavLink} to="/dashboard">Dashboard</NavDropdown.Item>
+                  <NavDropdown.Item as={NavLink} to="/study-timer">Study Timer</NavDropdown.Item>
+                  <NavDropdown.Item as={NavLink} to="/planner">Planner</NavDropdown.Item>
+                  <NavDropdown.Item as={NavLink} to="/bookmarks">Bookmarks</NavDropdown.Item>
+                </NavDropdown>
+                <NavDropdown title="Study" active={inGroup(['/study', '/notes', '/resources'])}>
+                  <NavDropdown.Item as={NavLink} to="/study">Study Materials</NavDropdown.Item>
+                  <NavDropdown.Item as={NavLink} to="/notes">All Notes</NavDropdown.Item>
+                  <NavDropdown.Item as={NavLink} to="/resources">Resources</NavDropdown.Item>
+                </NavDropdown>
+                <NavDropdown title="Practice" active={inGroup(['/tests', '/my-results', '/results'])}>
+                  <NavDropdown.Item as={NavLink} to="/tests">Test Series</NavDropdown.Item>
+                  <NavDropdown.Item as={NavLink} to="/my-results">My Results</NavDropdown.Item>
+                </NavDropdown>
+                <NavDropdown title="Guidance"
+                  active={inGroup(['/guidance', '/eligibility', '/syllabus'])}>
+                  <NavDropdown.Item as={NavLink} to="/guidance">How to Start and FAQs</NavDropdown.Item>
+                  <NavDropdown.Item as={NavLink} to="/eligibility">Eligibility Calculator</NavDropdown.Item>
+                  <NavDropdown.Item as={NavLink} to="/syllabus">Exam Pattern</NavDropdown.Item>
+                </NavDropdown>
+                {user.role === 'admin' && (
+                  <NavDropdown title="Admin" active={inGroup(['/admin'])}>
+                    <NavDropdown.Item as={NavLink} to="/admin" end>Notes and Subjects</NavDropdown.Item>
+                    <NavDropdown.Item as={NavLink} to="/admin/resources">Resources</NavDropdown.Item>
+                    <NavDropdown.Item as={NavLink} to="/admin/quizzes">Tests</NavDropdown.Item>
+                  </NavDropdown>
+                )}
+              </Nav>
+              <Nav className="align-items-lg-center">
+                <NavDropdown title={`Hi, ${user.name}`} align="end">
+                  <NavDropdown.Item as={NavLink} to="/dashboard">Dashboard</NavDropdown.Item>
+                  <NavDropdown.Divider />
+                  <NavDropdown.Item onClick={handleLogout}>Logout</NavDropdown.Item>
+                </NavDropdown>
+              </Nav>
+            </>
+          )}
         </Navbar.Collapse>
       </Container>
     </Navbar>
