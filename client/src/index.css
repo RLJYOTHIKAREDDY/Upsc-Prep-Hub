@@ -20,3 +20,28 @@ body {
 .btn-saffron:hover { background: #e68a2e; color: #fff; }
 
 .card { border: none; border-radius: 12px; box-shadow: 0 2px 12px rgba(0,0,0,0.08); }
+.hero {
+  background: linear-gradient(135deg, #0B1F4B 0%, #1a3a7a 100%);
+}
+.feature-card {
+  transition: transform 0.2s, box-shadow 0.2s;
+}
+.feature-card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.15);
+}
+.site-footer {
+  background: var(--navy);
+  color: #fff;
+}
+.site-footer a {
+  color: #fff;
+  text-decoration: none;
+  opacity: 0.85;
+}
+.site-footer a:hover { opacity: 1; color: var(--saffron); }
+
+@media (max-width: 576px) {
+  h2 { font-size: 1.5rem; }
+  .display-4 { font-size: 2rem; }
+}

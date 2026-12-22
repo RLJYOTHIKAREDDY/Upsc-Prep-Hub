@@ -20,16 +20,28 @@ export default function AppNavbar() {
         <Navbar.Toggle aria-controls="main-nav" />
         <Navbar.Collapse id="main-nav">
           <Nav className="me-auto">
-            <Nav.Link as={Link} to="/">Home</Nav.Link>
-            <Nav.Link as={Link} to="/study">Study Materials</Nav.Link>
-            <Nav.Link as={Link} to="/notes">Notes</Nav.Link>
-            <Nav.Link as={Link} to="/resources">Resources</Nav.Link>
-            <Nav.Link as={Link} to="/tests">Tests</Nav.Link>
-            {user && <Nav.Link as={Link} to="/my-results">My Results</Nav.Link>}
-            {user && <Nav.Link as={Link} to="/bookmarks">Bookmarks</Nav.Link>}
-            {user && <Nav.Link as={Link} to="/dashboard">Dashboard</Nav.Link>}
-            {user && <Nav.Link as={Link} to="/study-timer">Study Timer</Nav.Link>}
-            {user && <Nav.Link as={Link} to="/planner">Planner</Nav.Link>}
+            <NavDropdown title="Guidance">
+              <NavDropdown.Item as={Link} to="/guidance">How to Start and FAQs</NavDropdown.Item>
+              <NavDropdown.Item as={Link} to="/eligibility">Eligibility Calculator</NavDropdown.Item>
+              <NavDropdown.Item as={Link} to="/syllabus">Exam Pattern</NavDropdown.Item>
+            </NavDropdown>
+            <NavDropdown title="Study">
+              <NavDropdown.Item as={Link} to="/study">Study Materials</NavDropdown.Item>
+              <NavDropdown.Item as={Link} to="/notes">All Notes</NavDropdown.Item>
+              <NavDropdown.Item as={Link} to="/resources">Resources</NavDropdown.Item>
+            </NavDropdown>
+            <NavDropdown title="Practice">
+              <NavDropdown.Item as={Link} to="/tests">Test Series</NavDropdown.Item>
+              {user && <NavDropdown.Item as={Link} to="/my-results">My Results</NavDropdown.Item>}
+            </NavDropdown>
+            {user && (
+              <NavDropdown title="My Prep">
+                <NavDropdown.Item as={Link} to="/dashboard">Dashboard</NavDropdown.Item>
+                <NavDropdown.Item as={Link} to="/study-timer">Study Timer</NavDropdown.Item>
+                <NavDropdown.Item as={Link} to="/planner">Planner</NavDropdown.Item>
+                <NavDropdown.Item as={Link} to="/bookmarks">Bookmarks</NavDropdown.Item>
+              </NavDropdown>
+            )}
             {user?.role === 'admin' && (
               <NavDropdown title="Admin">
                 <NavDropdown.Item as={Link} to="/admin">Notes and Subjects</NavDropdown.Item>
@@ -42,8 +54,6 @@ export default function AppNavbar() {
             {user ? (
               <NavDropdown title={`Hi, ${user.name}`} align="end">
                 <NavDropdown.Item as={Link} to="/dashboard">Dashboard</NavDropdown.Item>
-                <NavDropdown.Item as={Link} to="/my-results">My Results</NavDropdown.Item>
-                <NavDropdown.Item as={Link} to="/bookmarks">Bookmarks</NavDropdown.Item>
                 <NavDropdown.Divider />
                 <NavDropdown.Item onClick={handleLogout}>Logout</NavDropdown.Item>
               </NavDropdown>

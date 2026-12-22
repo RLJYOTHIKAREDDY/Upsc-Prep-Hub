@@ -1,5 +1,6 @@
 import { Routes, Route } from 'react-router-dom';
 import AppNavbar from './components/AppNavbar';
+import Footer from './components/Footer';
 import ProtectedRoute from './components/ProtectedRoute';
 import AdminRoute from './components/AdminRoute';
 import Home from './pages/Home';
@@ -20,33 +21,45 @@ import MyResults from './pages/MyResults';
 import AdminQuizzes from './pages/AdminQuizzes';
 import StudyTimer from './pages/StudyTimer';
 import Planner from './pages/Planner';
+import Guidance from './pages/Guidance';
+import Eligibility from './pages/Eligibility';
+import Syllabus from './pages/Syllabus';
+import NotFound from './pages/NotFound';
 
 export default function App() {
   return (
-    <>
+    <div className="d-flex flex-column min-vh-100">
       <AppNavbar />
-      <Routes>
-        <Route path="/" element={<Home />} />
-        <Route path="/login" element={<Login />} />
-        <Route path="/register" element={<Register />} />
-        <Route path="/study" element={<Subjects />} />
-        <Route path="/notes" element={<Notes />} />
-        <Route path="/notes/:id" element={<NoteDetail />} />
-        <Route path="/resources" element={<Resources />} />
-        <Route path="/tests" element={<Tests />} />
+      <main className="flex-grow-1">
+        <Routes>
+          <Route path="/" element={<Home />} />
+          <Route path="/login" element={<Login />} />
+          <Route path="/register" element={<Register />} />
+          <Route path="/study" element={<Subjects />} />
+          <Route path="/notes" element={<Notes />} />
+          <Route path="/notes/:id" element={<NoteDetail />} />
+          <Route path="/resources" element={<Resources />} />
+          <Route path="/tests" element={<Tests />} />
+          <Route path="/guidance" element={<Guidance />} />
+          <Route path="/eligibility" element={<Eligibility />} />
+          <Route path="/syllabus" element={<Syllabus />} />
 
-        <Route path="/dashboard" element={<ProtectedRoute><Dashboard /></ProtectedRoute>} />
-        <Route path="/bookmarks" element={<ProtectedRoute><Bookmarks /></ProtectedRoute>} />
-        <Route path="/tests/:id" element={<ProtectedRoute><TakeQuiz /></ProtectedRoute>} />
-        <Route path="/results/:id" element={<ProtectedRoute><Result /></ProtectedRoute>} />
-        <Route path="/my-results" element={<ProtectedRoute><MyResults /></ProtectedRoute>} />
-        <Route path="/study-timer" element={<ProtectedRoute><StudyTimer /></ProtectedRoute>} />
+          <Route path="/dashboard" element={<ProtectedRoute><Dashboard /></ProtectedRoute>} />
+          <Route path="/bookmarks" element={<ProtectedRoute><Bookmarks /></ProtectedRoute>} />
+          <Route path="/tests/:id" element={<ProtectedRoute><TakeQuiz /></ProtectedRoute>} />
+          <Route path="/results/:id" element={<ProtectedRoute><Result /></ProtectedRoute>} />
+          <Route path="/my-results" element={<ProtectedRoute><MyResults /></ProtectedRoute>} />
+          <Route path="/study-timer" element={<ProtectedRoute><StudyTimer /></ProtectedRoute>} />
+          <Route path="/planner" element={<ProtectedRoute><Planner /></ProtectedRoute>} />
 
-        <Route path="/admin" element={<AdminRoute><Admin /></AdminRoute>} />
-        <Route path="/admin/resources" element={<AdminRoute><AdminResources /></AdminRoute>} />
-        <Route path="/admin/quizzes" element={<AdminRoute><AdminQuizzes /></AdminRoute>} />
-        <Route path="/planner" element={<ProtectedRoute><Planner /></ProtectedRoute>} />
-      </Routes>
-    </>
+          <Route path="/admin" element={<AdminRoute><Admin /></AdminRoute>} />
+          <Route path="/admin/resources" element={<AdminRoute><AdminResources /></AdminRoute>} />
+          <Route path="/admin/quizzes" element={<AdminRoute><AdminQuizzes /></AdminRoute>} />
+
+          <Route path="*" element={<NotFound />} />
+        </Routes>
+      </main>
+      <Footer />
+    </div>
   );
 }
