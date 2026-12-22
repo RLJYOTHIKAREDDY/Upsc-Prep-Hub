@@ -2,6 +2,7 @@ import { useEffect, useState } from 'react';
 import { Link, Navigate, useLocation } from 'react-router-dom';
 import { Accordion } from 'react-bootstrap';
 import api from '../services/api';
+import heroImg from '../assets/upsc-hero.png';
 import { useAuth } from '../context/AuthContext';
 
 const FEATURES = [
@@ -29,7 +30,7 @@ const SUBJECTS = ['History', 'Polity', 'Geography', 'Economy', 'Environment', 'S
 
 const FAQS = [
   { q: 'Is this platform free?', a: 'Creating an account and using the study tools is free.' },
-  { q: 'Can I check if I am eligible for UPSC?', a: 'Yes. The Eligibility Calculator on this site is free and needs no login.' },
+  { q: 'Can I check if I am eligible for UPSC?', a: 'Yes. After a free sign up, open the Eligibility Calculator inside your account.' },
   { q: 'Does it work on my phone?', a: 'Yes. The site is designed for mobile first, so you can study anywhere.' },
   { q: 'Is it official?', a: 'No. This is an independent preparation platform. Always verify dates and rules on upsc.gov.in.' },
 ];
@@ -104,26 +105,11 @@ function Landing() {
             </div>
 
             <div className="col-lg-6">
-              <div className="preview-card mx-auto" style={{ maxWidth: 420 }}>
-                <div className="d-flex justify-content-between align-items-center mb-3">
-                  <strong style={{ color: 'var(--navy)' }}>Your Dashboard</strong>
-                  <span className="badge" style={{ background: 'var(--saffron)' }}>Preview</span>
-                </div>
-                <div className="row g-2 text-center mb-3">
-                  <div className="col-6"><div className="preview-stat"><div className="fw-bold fs-4" style={{ color: 'var(--navy)' }}>2h 15m</div><div className="small text-muted">Studied today</div></div></div>
-                  <div className="col-6"><div className="preview-stat"><div className="fw-bold fs-4" style={{ color: 'var(--saffron)' }}>🔥 12 days</div><div className="small text-muted">Current streak</div></div></div>
-                </div>
-                <div className="small text-muted mb-1">Study hours this week</div>
-                <div className="mini-bars mb-3">
-                  {[40, 65, 50, 80, 55, 90, 70].map((h, i) => <span key={i} style={{ height: `${h}%` }} />)}
-                </div>
-                <div className="d-flex justify-content-between small">
-                  <span>Mock test accuracy</span><strong style={{ color: '#198754' }}>78%</strong>
-                </div>
-                <div className="progress mt-1" style={{ height: 8 }}>
-                  <div className="progress-bar" style={{ width: '78%', background: '#198754' }} />
-                </div>
-              </div>
+              <img
+                src={heroImg}
+                alt="UPSC preparation: strategy, guidance and exam insights"
+                className="hero-img"
+              />
             </div>
           </div>
         </div>
@@ -200,9 +186,6 @@ function Landing() {
             </div>
           ))}
         </div>
-        <div className="text-center mt-4">
-          <Link to="/syllabus" className="btn btn-outline-dark">See the exam pattern</Link>
-        </div>
       </section>
 
       {/* SUBJECTS */}
@@ -213,19 +196,19 @@ function Landing() {
         </div>
       </section>
 
-      {/* FREE TOOL */}
+      {/* ELIGIBILITY TOOL */}
       <section className="container py-5">
         <div className="card p-4 p-md-5 free-tool">
           <div className="row align-items-center g-3">
             <div className="col-md-8">
               <h3 style={{ color: 'var(--navy)' }}>Not sure if you are eligible?</h3>
               <p className="text-muted mb-0">
-                Use our free Eligibility and Age Calculator. It counts your age on 1 August and tells you
-                how many attempts and which exam years are left. No login needed.
+                Create a free account to use our Eligibility and Age Calculator. It counts your age on
+                1 August and tells you how many attempts and which exam years are left.
               </p>
             </div>
             <div className="col-md-4 text-md-end">
-              <Link to="/eligibility" className="btn btn-saffron btn-lg">Check Eligibility</Link>
+              <Link to="/register" className="btn btn-saffron btn-lg">Sign up to Check</Link>
             </div>
           </div>
         </div>

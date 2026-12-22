@@ -38,9 +38,9 @@ export default function App() {
           <Route path="/" element={<Home />} />
           <Route path="/login" element={<Login />} />
           <Route path="/register" element={<Register />} />
-          <Route path="/guidance" element={<Guidance />} />
-          <Route path="/eligibility" element={<Eligibility />} />
-          <Route path="/syllabus" element={<Syllabus />} />
+          <Route path="/guidance" element={<P><Guidance /></P>} />
+          <Route path="/eligibility" element={<P><Eligibility /></P>} />
+          <Route path="/syllabus" element={<P><Syllabus /></P>} />
 
           {/* Inside the app: login required */}
           <Route path="/dashboard" element={<P><Dashboard /></P>} />

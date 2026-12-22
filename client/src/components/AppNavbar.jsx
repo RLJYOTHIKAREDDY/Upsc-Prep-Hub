@@ -30,12 +30,7 @@ export default function AppNavbar() {
                 <Nav.Link as={Link} to="/">Home</Nav.Link>
                 <Nav.Link as={Link} to="/#features">Features</Nav.Link>
                 <Nav.Link as={Link} to="/#how">How it works</Nav.Link>
-                <NavDropdown title="Guidance"
-                  active={inGroup(['/guidance', '/eligibility', '/syllabus'])}>
-                  <NavDropdown.Item as={NavLink} to="/guidance">How to Start and FAQs</NavDropdown.Item>
-                  <NavDropdown.Item as={NavLink} to="/eligibility">Eligibility Calculator</NavDropdown.Item>
-                  <NavDropdown.Item as={NavLink} to="/syllabus">Exam Pattern</NavDropdown.Item>
-                </NavDropdown>
+                
               </Nav>
               <Nav className="align-items-lg-center">
                 <Nav.Link as={NavLink} to="/login">Login</Nav.Link>
