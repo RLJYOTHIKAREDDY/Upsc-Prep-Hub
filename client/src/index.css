@@ -226,3 +226,39 @@ section[id] { scroll-margin-top: 70px; }
 .navbar ::selection {
   background: transparent;
 }
+/* Wider hero so the image can be big */
+.hero-wrap {
+  max-width: 1360px;
+  margin: 0 auto;
+  padding-left: 24px;
+  padding-right: 24px;
+}
+.hero-title {
+  font-size: clamp(2rem, 3.4vw, 3rem);
+}
+.hero-img {
+  display: block;
+  width: 100%;
+  max-width: none;
+  margin: 0;
+  border-radius: 18px;
+  box-shadow: 0 24px 60px rgba(0, 0, 0, 0.4);
+  transition: transform 0.3s;
+}
+.hero-img:hover {
+  transform: scale(1.02);
+}
+@media (max-width: 991px) {
+  .hero-img {
+    max-width: 680px;
+    margin: 0 auto;
+  }
+}
+
+/* Make the mobile menu button clearly visible */
+.navbar-toggler {
+  border-color: rgba(255, 255, 255, 0.7) !important;
+}
+.navbar-toggler-icon {
+  background-image: url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 30 30'%3e%3cpath stroke='rgba%28255,255,255,1%29' stroke-linecap='round' stroke-miterlimit='10' stroke-width='2' d='M4 7h22M4 15h22M4 23h22'/%3e%3c/svg%3e") !important;
+}

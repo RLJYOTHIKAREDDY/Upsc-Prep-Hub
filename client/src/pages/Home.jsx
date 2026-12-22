@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react';
-import { Link, Navigate, useLocation } from 'react-router-dom';
+import { Link, useLocation } from 'react-router-dom';
 import { Accordion } from 'react-bootstrap';
 import api from '../services/api';
 import heroImg from '../assets/upsc-hero.png';
@@ -51,7 +51,8 @@ function Counter({ value }) {
   return <>{n}</>;
 }
 
-function Landing() {
+export default function Home() {
+  const { user } = useAuth();
   const { hash } = useLocation();
   const [stats, setStats] = useState(null);
 
@@ -82,9 +83,9 @@ function Landing() {
     <>
       {/* HERO */}
       <section className="landing-hero">
-        <div className="container py-5">
-          <div className="row align-items-center g-5 py-lg-4">
-            <div className="col-lg-6">
+        <div className="hero-wrap py-5">
+          <div className="row align-items-center g-4 py-lg-3">
+            <div className="col-lg-5">
               <span className="hero-badge">🇮🇳 Built for UPSC Civil Services aspirants</span>
               <h1 className="hero-title mt-3">
                 Your complete UPSC preparation, <span style={{ color: 'var(--saffron)' }}>in one place.</span>
@@ -94,8 +95,17 @@ function Landing() {
                 so you spend your time learning, not searching.
               </p>
               <div className="d-flex flex-wrap gap-2 mb-4">
-                <Link to="/register" className="btn btn-saffron btn-lg px-4">Get Started Free</Link>
-                <Link to="/login" className="btn btn-outline-light btn-lg px-4">Login</Link>
+                {user ? (
+                  <>
+                    <Link to="/dashboard" className="btn btn-saffron btn-lg px-4">Go to Dashboard</Link>
+                    <Link to="/study" className="btn btn-outline-light btn-lg px-4">Start Studying</Link>
+                  </>
+                ) : (
+                  <>
+                    <Link to="/register" className="btn btn-saffron btn-lg px-4">Get Started Free</Link>
+                    <Link to="/login" className="btn btn-outline-light btn-lg px-4">Login</Link>
+                  </>
+                )}
               </div>
               <ul className="hero-points p-0 mb-0">
                 <li>✔ Timed tests with automatic scoring</li>
@@ -104,7 +114,7 @@ function Landing() {
               </ul>
             </div>
 
-            <div className="col-lg-6">
+            <div className="col-lg-7">
               <img
                 src={heroImg}
                 alt="UPSC preparation: strategy, guidance and exam insights"
@@ -203,12 +213,17 @@ function Landing() {
             <div className="col-md-8">
               <h3 style={{ color: 'var(--navy)' }}>Not sure if you are eligible?</h3>
               <p className="text-muted mb-0">
-                Create a free account to use our Eligibility and Age Calculator. It counts your age on
-                1 August and tells you how many attempts and which exam years are left.
+                {user
+                  ? 'Use the Eligibility and Age Calculator. It counts your age on 1 August and tells you how many attempts and which exam years are left.'
+                  : 'Create a free account to use our Eligibility and Age Calculator. It counts your age on 1 August and tells you how many attempts and which exam years are left.'}
               </p>
             </div>
             <div className="col-md-4 text-md-end">
-              <Link to="/register" className="btn btn-saffron btn-lg">Sign up to Check</Link>
+              {user ? (
+                <Link to="/eligibility" className="btn btn-saffron btn-lg">Check Eligibility</Link>
+              ) : (
+                <Link to="/register" className="btn btn-saffron btn-lg">Sign up to Check</Link>
+              )}
             </div>
           </div>
         </div>
@@ -230,19 +245,17 @@ function Landing() {
       {/* FINAL CTA */}
       <section className="container pb-5">
         <div className="cta-band text-center p-5">
-          <h2 className="fw-bold">Start your preparation today</h2>
+          <h2 className="fw-bold">{user ? 'Keep your streak going' : 'Start your preparation today'}</h2>
           <p className="mb-4" style={{ opacity: 0.9 }}>
             Consistency beats intensity. Build your daily streak with a platform made for it.
           </p>
-          <Link to="/register" className="btn btn-saffron btn-lg px-5">Create Free Account</Link>
+          {user ? (
+            <Link to="/dashboard" className="btn btn-saffron btn-lg px-5">Open Dashboard</Link>
+          ) : (
+            <Link to="/register" className="btn btn-saffron btn-lg px-5">Create Free Account</Link>
+          )}
         </div>
       </section>
     </>
   );
-}
-
-// Logged-in users go straight inside the app
-export default function Home() {
-  const { user } = useAuth();
-  return user ? <Navigate to="/dashboard" replace /> : <Landing />;
 }

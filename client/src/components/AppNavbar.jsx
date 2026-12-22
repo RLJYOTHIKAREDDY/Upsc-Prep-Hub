@@ -18,7 +18,7 @@ export default function AppNavbar() {
   return (
     <Navbar expand="lg" sticky="top" variant="dark" style={{ background: 'var(--navy)' }}>
       <Container>
-        <Navbar.Brand as={Link} to={user ? '/dashboard' : '/'} className="fw-bold">
+        <Navbar.Brand as={Link} to="/" className="fw-bold">
           UPSC <span style={{ color: 'var(--saffron)' }}>Prep Hub</span>
         </Navbar.Brand>
         <Navbar.Toggle aria-controls="main-nav" />
@@ -30,17 +30,17 @@ export default function AppNavbar() {
                 <Nav.Link as={Link} to="/">Home</Nav.Link>
                 <Nav.Link as={Link} to="/#features">Features</Nav.Link>
                 <Nav.Link as={Link} to="/#how">How it works</Nav.Link>
-                
               </Nav>
               <Nav className="align-items-lg-center">
                 <Nav.Link as={NavLink} to="/login">Login</Nav.Link>
-                <Link to="/register" className="btn btn-saffron ms-lg-2">Get Started</Link>
+                <Link to="/register" className="btn btn-saffron ms-lg-2 mt-2 mt-lg-0">Get Started</Link>
               </Nav>
             </>
           ) : (
             <>
               {/* LOGGED-IN MENU */}
               <Nav className="me-auto">
+                <Nav.Link as={NavLink} to="/" end>Home</Nav.Link>
                 <NavDropdown title="My Prep"
                   active={inGroup(['/dashboard', '/study-timer', '/planner', '/bookmarks'])}>
                   <NavDropdown.Item as={NavLink} to="/dashboard">Dashboard</NavDropdown.Item>
