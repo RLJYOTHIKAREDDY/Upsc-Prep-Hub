@@ -261,7 +261,8 @@ async function run() {
       questions: t.questions,
       createdBy: admin._id,
     };
-    if (subjectId) data.subject = subjectId;
+    if (subjectId && t.type !== 'previous-paper') data.subject = subjectId;
+    data.scope = data.subject ? 'subject' : 'all';
     if (t.year) data.year = t.year;
     await Quiz.create(data);
     added++;
