@@ -8,5 +8,5 @@ router.get('/', getSubjects);
 router.post('/', protect, adminOnly, createSubject);
 router.put('/:id', protect, adminOnly, updateSubject);
 router.delete('/:id', protect, adminOnly, deleteSubject);
-
+router.get('/', protect, getSubjects);
 module.exports = router;

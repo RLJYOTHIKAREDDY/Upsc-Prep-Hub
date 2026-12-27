@@ -9,5 +9,7 @@ router.get('/:id', getNote);
 router.post('/', protect, adminOnly, createNote);
 router.put('/:id', protect, adminOnly, updateNote);
 router.delete('/:id', protect, adminOnly, deleteNote);
+router.get('/', protect, getNotes);
+router.get('/:id', protect, getNote);
 
 module.exports = router;

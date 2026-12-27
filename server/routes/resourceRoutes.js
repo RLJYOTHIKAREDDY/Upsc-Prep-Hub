@@ -10,5 +10,6 @@ router.get('/', getResources);
 router.post('/', protect, adminOnly, createResource);
 router.put('/:id', protect, adminOnly, updateResource);
 router.delete('/:id', protect, adminOnly, deleteResource);
+router.get('/', protect, getResources);
 
 module.exports = router;

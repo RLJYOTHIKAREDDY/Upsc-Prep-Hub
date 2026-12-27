@@ -20,10 +20,12 @@ const quizSchema = new mongoose.Schema(
   {
     title: { type: String, required: true, trim: true },
     type: { type: String, enum: ['quiz', 'mock', 'previous-paper'], default: 'quiz' },
+    // 'all' = covers all subjects together, 'subject' = belongs to one subject
+    scope: { type: String, enum: ['all', 'subject'], default: 'all' },
     subject: { type: mongoose.Schema.Types.ObjectId, ref: 'Subject' },
     year: { type: Number },
     durationMinutes: { type: Number, default: 30, min: 1 },
-    negativeMarking: { type: Number, default: 0, min: 0 }, // marks lost per wrong answer
+    negativeMarking: { type: Number, default: 0, min: 0 },
     questions: {
       type: [questionSchema],
       validate: [(v) => v.length > 0, 'Add at least one question'],
@@ -32,5 +34,13 @@ const quizSchema = new mongoose.Schema(
   },
   { timestamps: true }
 );
+
+quizSchema.pre('validate', function () {
+  if (this.type === 'previous-paper') this.scope = 'all'; // papers are always all-subject
+  if (this.scope === 'subject' && !this.subject) {
+    this.invalidate('subject', 'Choose a subject for a subject-wise test');
+  }
+  if (this.scope === 'all') this.subject = undefined;
+});
 
 module.exports = mongoose.model('Quiz', quizSchema);

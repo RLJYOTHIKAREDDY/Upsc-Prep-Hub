@@ -11,5 +11,5 @@ router.get('/:id', protect, getQuizForAttempt);
 router.post('/', protect, adminOnly, createQuiz);
 router.delete('/:id', protect, adminOnly, deleteQuiz);
 router.post('/:id/submit', protect, submitQuiz);
-
+router.get('/', protect, getQuizzes);
 module.exports = router;
