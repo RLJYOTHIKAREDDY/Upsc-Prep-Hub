@@ -14,7 +14,9 @@ import Bookmarks from './pages/Bookmarks';
 import Admin from './pages/Admin';
 import Resources from './pages/Resources';
 import AdminResources from './pages/AdminResources';
-import Tests from './pages/Tests';
+import TestHub from './pages/TestHub';
+import AllTests from './pages/AllTests';
+import SubjectTests from './pages/SubjectTests';
 import TakeQuiz from './pages/TakeQuiz';
 import Result from './pages/Result';
 import MyResults from './pages/MyResults';
@@ -38,18 +40,22 @@ export default function App() {
           <Route path="/" element={<Home />} />
           <Route path="/login" element={<Login />} />
           <Route path="/register" element={<Register />} />
+
+          {/* Inside the app: login required */}
           <Route path="/guidance" element={<P><Guidance /></P>} />
           <Route path="/eligibility" element={<P><Eligibility /></P>} />
           <Route path="/syllabus" element={<P><Syllabus /></P>} />
-
-          {/* Inside the app: login required */}
           <Route path="/dashboard" element={<P><Dashboard /></P>} />
           <Route path="/study" element={<P><Subjects /></P>} />
           <Route path="/notes" element={<P><Notes /></P>} />
           <Route path="/notes/:id" element={<P><NoteDetail /></P>} />
           <Route path="/resources" element={<P><Resources /></P>} />
-          <Route path="/tests" element={<P><Tests /></P>} />
+
+          <Route path="/tests" element={<P><TestHub /></P>} />
+          <Route path="/tests/all" element={<P><AllTests /></P>} />
+          <Route path="/tests/subjects" element={<P><SubjectTests /></P>} />
           <Route path="/tests/:id" element={<P><TakeQuiz /></P>} />
+
           <Route path="/results/:id" element={<P><Result /></P>} />
           <Route path="/my-results" element={<P><MyResults /></P>} />
           <Route path="/bookmarks" element={<P><Bookmarks /></P>} />

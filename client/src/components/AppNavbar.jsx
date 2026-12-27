@@ -26,7 +26,6 @@ export default function AppNavbar() {
         </Navbar.Brand>
 
         {!user && isAuthPage ? (
-          /* CLEAN NAVBAR on Login / Register: only the button on the right */
           <div className="ms-auto">
             {pathname === '/login' ? (
               <Link to="/register" className="btn btn-saffron">Get Started</Link>
@@ -40,7 +39,6 @@ export default function AppNavbar() {
             <Navbar.Collapse id="main-nav">
               {!user ? (
                 <>
-                  {/* VISITOR MENU */}
                   <Nav className="me-auto">
                     <Nav.Link as={Link} to="/">Home</Nav.Link>
                     <Nav.Link as={Link} to="/#features">Features</Nav.Link>
@@ -53,7 +51,6 @@ export default function AppNavbar() {
                 </>
               ) : (
                 <>
-                  {/* LOGGED-IN MENU */}
                   <Nav className="me-auto">
                     <Nav.Link as={NavLink} to="/" end>Home</Nav.Link>
                     <NavDropdown title="My Prep"
@@ -68,10 +65,16 @@ export default function AppNavbar() {
                       <NavDropdown.Item as={NavLink} to="/notes">All Notes</NavDropdown.Item>
                       <NavDropdown.Item as={NavLink} to="/resources">Resources</NavDropdown.Item>
                     </NavDropdown>
-                    <NavDropdown title="Practice" active={inGroup(['/tests', '/my-results', '/results'])}>
-                      <NavDropdown.Item as={NavLink} to="/tests">Test Series</NavDropdown.Item>
+
+                    <NavDropdown title="Practice"
+                      active={inGroup(['/tests', '/my-results', '/results'])}>
+                      <NavDropdown.Header>Test Series</NavDropdown.Header>
+                      <NavDropdown.Item as={NavLink} to="/tests/all">All Subject Tests</NavDropdown.Item>
+                      <NavDropdown.Item as={NavLink} to="/tests/subjects">Each Subject Tests</NavDropdown.Item>
+                      <NavDropdown.Divider />
                       <NavDropdown.Item as={NavLink} to="/my-results">My Results</NavDropdown.Item>
                     </NavDropdown>
+
                     <NavDropdown title="Guidance"
                       active={inGroup(['/guidance', '/eligibility', '/syllabus'])}>
                       <NavDropdown.Item as={NavLink} to="/guidance">How to Start and FAQs</NavDropdown.Item>

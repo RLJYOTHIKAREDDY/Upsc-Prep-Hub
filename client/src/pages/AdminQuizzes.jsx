@@ -11,9 +11,11 @@ const SAMPLE = JSON.stringify([
 ], null, 2);
 
 const empty = {
-  title: '', type: 'quiz', subject: '', year: '',
-  durationMinutes: 30, negativeMarking: 0, questions: '',
+  title: '', type: 'quiz', scope: 'all', subject: '', year: '',
+  durationMinutes: 30, negativeMarking: 0.33, questions: '',
 };
+
+const SCOPE_LABEL = { all: 'All subjects', subject: 'Each subject' };
 
 export default function AdminQuizzes() {
   const [items, setItems] = useState([]);
@@ -31,6 +33,9 @@ export default function AdminQuizzes() {
   const flash = (t) => { setMsg(t); setTimeout(() => setMsg(''), 4000); };
   const set = (k) => (e) => setForm({ ...form, [k]: e.target.value });
 
+  const isPaper = form.type === 'previous-paper';
+  const scope = isPaper ? 'all' : form.scope;
+
   const add = async (e) => {
     e.preventDefault();
     let questions;
@@ -39,14 +44,17 @@ export default function AdminQuizzes() {
     } catch {
       return flash('Questions JSON is not valid. Check commas and quotes.');
     }
+    if (scope === 'subject' && !form.subject) return flash('Choose a subject for an each-subject test.');
+
     const body = {
       title: form.title,
       type: form.type,
+      scope,
       durationMinutes: Number(form.durationMinutes),
       negativeMarking: Number(form.negativeMarking),
       questions,
     };
-    if (form.subject) body.subject = form.subject;
+    if (scope === 'subject') body.subject = form.subject;
     if (form.year) body.year = Number(form.year);
 
     try {
@@ -74,11 +82,11 @@ export default function AdminQuizzes() {
       <div className="card p-3 mb-4">
         <form onSubmit={add}>
           <div className="row g-2">
-            <div className="col-md-6">
+            <div className="col-md-4">
               <input className="form-control" placeholder="Title" required
                 value={form.title} onChange={set('title')} />
             </div>
-            <div className="col-md-3">
+            <div className="col-md-2">
               <select className="form-select" value={form.type} onChange={set('type')}>
                 <option value="quiz">Quiz</option>
                 <option value="mock">Mock Test</option>
@@ -86,8 +94,15 @@ export default function AdminQuizzes() {
               </select>
             </div>
             <div className="col-md-3">
-              <select className="form-select" value={form.subject} onChange={set('subject')}>
-                <option value="">No subject</option>
+              <select className="form-select" value={scope} disabled={isPaper} onChange={set('scope')}>
+                <option value="all">All subjects</option>
+                <option value="subject">Each subject (one subject)</option>
+              </select>
+            </div>
+            <div className="col-md-3">
+              <select className="form-select" value={form.subject}
+                disabled={scope !== 'subject'} onChange={set('subject')}>
+                <option value="">Select subject</option>
                 {subjects.map((s) => <option key={s._id} value={s._id}>{s.name}</option>)}
               </select>
             </div>
@@ -124,12 +139,15 @@ export default function AdminQuizzes() {
         <h5>All Tests ({items.length})</h5>
         <div className="table-responsive">
           <table className="table align-middle mb-0">
-            <thead><tr><th>Title</th><th>Type</th><th>Questions</th><th>Time</th><th></th></tr></thead>
+            <thead>
+              <tr><th>Title</th><th>Type</th><th>Section</th><th>Questions</th><th>Time</th><th></th></tr>
+            </thead>
             <tbody>
               {items.map((q) => (
                 <tr key={q._id}>
                   <td>{q.title}</td>
                   <td>{q.type}{q.year ? ` ${q.year}` : ''}</td>
+                  <td>{q.scope === 'subject' ? q.subject?.name || 'Subject' : SCOPE_LABEL.all}</td>
                   <td>{q.questionCount}</td>
                   <td>{q.durationMinutes} min</td>
                   <td className="text-end">
