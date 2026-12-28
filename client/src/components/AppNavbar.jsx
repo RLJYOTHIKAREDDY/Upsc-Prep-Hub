@@ -7,7 +7,7 @@ export default function AppNavbar() {
   const navigate = useNavigate();
   const { pathname } = useLocation();
 
-  // Login and Register pages get a clean navbar
+  const isLanding = pathname === '/';
   const isAuthPage = pathname === '/login' || pathname === '/register';
 
   const handleLogout = () => {
@@ -18,6 +18,24 @@ export default function AppNavbar() {
   const inGroup = (paths) =>
     paths.some((p) => pathname === p || pathname.startsWith(`${p}/`));
 
+  // Account menu: Dashboard lives here, so it is not repeated in My Prep
+  const accountMenu = (
+    <NavDropdown title={`Hi, ${user?.name}`} align="end" active={pathname === '/dashboard'}>
+      <NavDropdown.Item as={NavLink} to="/dashboard">Dashboard</NavDropdown.Item>
+      <NavDropdown.Divider />
+      <NavDropdown.Item onClick={handleLogout}>Logout</NavDropdown.Item>
+    </NavDropdown>
+  );
+
+  // Landing page links (shown to visitors, and to logged-in users on the home page)
+  const landingLinks = (
+    <Nav className="me-auto">
+      <Nav.Link as={NavLink} to="/" end>Home</Nav.Link>
+      <Nav.Link as={Link} to="/#features">Features</Nav.Link>
+      <Nav.Link as={Link} to="/#how">How it works</Nav.Link>
+    </Nav>
+  );
+
   return (
     <Navbar expand="lg" sticky="top" variant="dark" style={{ background: 'var(--navy)' }}>
       <Container>
@@ -25,6 +43,7 @@ export default function AppNavbar() {
           UPSC <span style={{ color: 'var(--saffron)' }}>Prep Hub</span>
         </Navbar.Brand>
 
+        {/* 1. Login / Register pages: clean navbar */}
         {!user && isAuthPage ? (
           <div className="ms-auto">
             {pathname === '/login' ? (
@@ -38,24 +57,27 @@ export default function AppNavbar() {
             <Navbar.Toggle aria-controls="main-nav" />
             <Navbar.Collapse id="main-nav">
               {!user ? (
+                /* 2. Visitor */
                 <>
-                  <Nav className="me-auto">
-                    <Nav.Link as={Link} to="/">Home</Nav.Link>
-                    <Nav.Link as={Link} to="/#features">Features</Nav.Link>
-                    <Nav.Link as={Link} to="/#how">How it works</Nav.Link>
-                  </Nav>
+                  {landingLinks}
                   <Nav className="align-items-lg-center">
                     <Nav.Link as={NavLink} to="/login">Login</Nav.Link>
                     <Link to="/register" className="btn btn-saffron ms-lg-2 mt-2 mt-lg-0">Get Started</Link>
                   </Nav>
                 </>
+              ) : isLanding ? (
+                /* 3. Logged in, on the home page: no app menus */
+                <>
+                  {landingLinks}
+                  <Nav className="align-items-lg-center">{accountMenu}</Nav>
+                </>
               ) : (
+                /* 4. Logged in, inside the app: full menus */
                 <>
                   <Nav className="me-auto">
                     <Nav.Link as={NavLink} to="/" end>Home</Nav.Link>
                     <NavDropdown title="My Prep"
-                      active={inGroup(['/dashboard', '/study-timer', '/planner', '/bookmarks'])}>
-                      <NavDropdown.Item as={NavLink} to="/dashboard">Dashboard</NavDropdown.Item>
+                      active={inGroup(['/study-timer', '/planner', '/bookmarks'])}>
                       <NavDropdown.Item as={NavLink} to="/study-timer">Study Timer</NavDropdown.Item>
                       <NavDropdown.Item as={NavLink} to="/planner">Planner</NavDropdown.Item>
                       <NavDropdown.Item as={NavLink} to="/bookmarks">Bookmarks</NavDropdown.Item>
@@ -65,7 +87,6 @@ export default function AppNavbar() {
                       <NavDropdown.Item as={NavLink} to="/notes">All Notes</NavDropdown.Item>
                       <NavDropdown.Item as={NavLink} to="/resources">Resources</NavDropdown.Item>
                     </NavDropdown>
-
                     <NavDropdown title="Practice"
                       active={inGroup(['/tests', '/my-results', '/results'])}>
                       <NavDropdown.Header>Test Series</NavDropdown.Header>
@@ -74,7 +95,6 @@ export default function AppNavbar() {
                       <NavDropdown.Divider />
                       <NavDropdown.Item as={NavLink} to="/my-results">My Results</NavDropdown.Item>
                     </NavDropdown>
-
                     <NavDropdown title="Guidance"
                       active={inGroup(['/guidance', '/eligibility', '/syllabus'])}>
                       <NavDropdown.Item as={NavLink} to="/guidance">How to Start and FAQs</NavDropdown.Item>
@@ -89,13 +109,7 @@ export default function AppNavbar() {
                       </NavDropdown>
                     )}
                   </Nav>
-                  <Nav className="align-items-lg-center">
-                    <NavDropdown title={`Hi, ${user.name}`} align="end">
-                      <NavDropdown.Item as={NavLink} to="/dashboard">Dashboard</NavDropdown.Item>
-                      <NavDropdown.Divider />
-                      <NavDropdown.Item onClick={handleLogout}>Logout</NavDropdown.Item>
-                    </NavDropdown>
-                  </Nav>
+                  <Nav className="align-items-lg-center">{accountMenu}</Nav>
                 </>
               )}
             </Navbar.Collapse>
